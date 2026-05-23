@@ -1,26 +1,112 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+ 
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+ 
+    --primary: 222.2 47.4% 11.2%;
+    --primary-foreground: 210 40% 98%;
+ 
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+ 
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+ 
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+ 
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 222.2 84% 4.9%;
+ 
+    --radius: 0.5rem;
+  }
+ 
+  .dark {
+    /* Background: #222831 */
+    --background: 216 18% 16%; 
+    /* Foreground: #eeeeee */
+    --foreground: 0 0% 93%;
+
+    /* Card/Surface: #393e46 */
+    --card: 217 10% 25%;
+    --card-foreground: 0 0% 93%;
+
+    --popover: 217 10% 25%;
+    --popover-foreground: 0 0% 93%;
+
+    /* Primary: #00adb5 */
+    --primary: 177 100% 35%;
+    --primary-foreground: 216 18% 16%; /* Dark text on Teal */
+
+    /* Secondary: #393e46 (Surface) or slightly different? */
+    --secondary: 217 10% 25%;
+    --secondary-foreground: 0 0% 93%;
+
+    --muted: 217 10% 20%;
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 177 100% 35%; /* Use Teal as accent too? Or surface highlight? */
+    --accent-foreground: 216 18% 16%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 217 10% 25%;
+    --input: 217 10% 25%;
+    --ring: 177 100% 35%;
+  }
+}
+ 
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Monaco Editor Find Widget Override */
+/* Monaco Editor Find Widget Fix - Force Top-Right and High Z-Index */
+.monaco-editor .find-widget {
+  /* Base styles: Ensure z-index is high, but allow default hiding behavior */
+  z-index: 1000 !important;
+  /* Reset interfering styles */
+  border-radius: 4px !important;
+  border: none !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2) !important;
+}
+
+/* 
+ * Apply positioning and visibility overrides ONLY when the widget is intended to be visible.
+ * This prevents it from being stuck on screen when closed (which usually toggles visibility or top/transform).
+ */
+.monaco-editor .find-widget.visible {
+  top: 24px !important;
+  bottom: auto !important;
+  right: 24px !important;
+  left: auto !important;
+  display: block !important; /* Ensure it shows when class is added */
+  transform: none !important; /* Prevent slide-out transform if used for hiding */
+  
+  animation: fadeIn 0.1s ease-out forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
 }
